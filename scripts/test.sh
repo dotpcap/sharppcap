@@ -25,5 +25,6 @@ fi
 dotnet test "${TEST_ARGS[@]}"
 
 # coverage
-pip install codecov-cli || python3 -m pip install codecov-cli
-codecovcli upload-process
+python3 -m venv .venv
+.venv/bin/python -m pip install codecov-cli
+.venv/bin/codecovcli upload-process
