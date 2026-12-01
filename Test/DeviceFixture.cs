@@ -48,6 +48,8 @@ namespace Test
                 .Where(d => d.Name != "virbr0-nic")
                 // GitHub Actions MANA interfaces cannot be activated
                 .Where(d => !d.Name.StartsWith("mana"))
+                // Azure Pipelines mlx5 interface cannot be activated
+                .Where(d => d.Name != "mlx5_0")
                 // TAP interfaces, usually down until being used
                 .Where(d => !d.Name.StartsWith("tap"))
                 // From AppVeyor
