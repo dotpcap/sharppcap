@@ -23,7 +23,7 @@ jobs:
   steps:
   - script: sudo -E bash scripts/install-libpcap.sh
   - script: sudo -E bash scripts/install-tap.sh
-  - script: sudo -E bash scripts/test.sh
+  - script: sudo -E env -u XDG_RUNTIME_DIR bash scripts/test.sh
     env:
       CODECOV_TOKEN: $(CODECOV_TOKEN)
 
